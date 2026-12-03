@@ -9,6 +9,6 @@
 		"directory": ".svelte-kit/cloudflare"
 	},
 	"vars": {
-		"API_BASE_URL": "https://odyssey-api.batchelornz.com"
+		"API_BASE_URL": "https://odyssey-api.batchelornz.com/api/v1.0.0"
 	}
 }
