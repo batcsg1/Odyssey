@@ -63,7 +63,7 @@ const seedStarsFromGitHub = async () => {
 
         starData[15].constellationId = await getConstellationIdByName("Taurus"); //Aldebaran
 
-        starData[16].constellationId = await getConstellationIdByName("Leonardo"); //Wolf 359
+        starData[16].constellationId = await getConstellationIdByName("Leo"); //Wolf 359
  
         const data = await Promise.all(
             starData.map(async (star) => {
