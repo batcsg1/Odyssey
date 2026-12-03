@@ -40,6 +40,12 @@ const PORT = process.env.PORT || 3000;
 const API_BASE_URL = process.env.API_BASE_URL || "http://localhost";
 // The base route for the REST API
 const API_BASE_ROUTE = "/api/v1.0.0";
+
+// Trust the hosting provider's proxy so rate limiting sees the client IP
+if (process.env.APP_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
 // Use JSON validation
 app.use(isContentTypeApplicationJSON);
 

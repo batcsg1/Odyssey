@@ -1,0 +1,28 @@
+# Render Blueprint for the Odyssey API
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: odyssey-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    # Keep this in the same region as the Neon database
+    region: singapore
+    buildCommand: npm ci && npx prisma migrate deploy
+    startCommand: node app.js
+    healthCheckPath: /api/v1.0.0
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_ENV
+        value: production
+      # Skip the ERD generator during `prisma generate` (it needs a headless browser)
+      - key: DISABLE_ERD
+        value: "true"
+      # Neon connection string, set in the Render dashboard
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_LIFETIME
+        sync: false
