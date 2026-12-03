@@ -7,7 +7,7 @@ services:
     rootDir: backend
     plan: free
     # Keep this in the same region as the Neon database
-    region: oregon
+    region: singapore
     buildCommand: npm ci && npx prisma migrate deploy
     startCommand: node app.js
     healthCheckPath: /api/v1.0.0
