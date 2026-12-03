@@ -48,7 +48,10 @@
   </a>
 
   <section id="copyright">
-    <strong>Copyleft 🄯 {romanYear} Samuel Batchelor.</strong> Freely
+    <strong
+      >Copyleft 🄯 {romanYear}
+      <a href="https://batchelornz.com">Samuel Batchelor</a>.</strong
+    > Freely
     distributable and modifiable under the
     <a href="https://github.com/batcsg1/Odyssey/blob/main/LICENSE"
       >GNU Affero General Public License v3.0</a
