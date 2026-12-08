@@ -10,19 +10,19 @@ import helmet from "helmet";
 import path from "path"
 
 // Import routes
-import indexRoutes from "./routes/v1.0.0/index.js";
-import constellationRoutes from "./routes/v1.0.0/constellation.js";
-import starRoutes from "./routes/v1.0.0/star.js";
-import planetRoutes from "./routes/v1.0.0/planet.js";
-import satelliteRoutes from "./routes/v1.0.0/satellite.js";
-import asteroidRoutes from "./routes/v1.0.0/asteroid.js";
-import meteoriteRoutes from "./routes/v1.0.0/meteorite.js";
-import cometRoutes from "./routes/v1.0.0/comet.js";
-import meteorShowerRoutes from "./routes/v1.0.0/meteor_shower.js";
-import galaxyRoutes from "./routes/v1.0.0/galaxy.js";
-import userRoutes from "./routes/v1.0.0/user.js";
-import authRoutes from "./routes/v1.0.0/auth.js";
-import uploadRoutes from "./routes/v1.0.0/upload.js"
+import indexRoutes from "./routes/v0.1.0-beta.1/index.js";
+import constellationRoutes from "./routes/v0.1.0-beta.1/constellation.js";
+import starRoutes from "./routes/v0.1.0-beta.1/star.js";
+import planetRoutes from "./routes/v0.1.0-beta.1/planet.js";
+import satelliteRoutes from "./routes/v0.1.0-beta.1/satellite.js";
+import asteroidRoutes from "./routes/v0.1.0-beta.1/asteroid.js";
+import meteoriteRoutes from "./routes/v0.1.0-beta.1/meteorite.js";
+import cometRoutes from "./routes/v0.1.0-beta.1/comet.js";
+import meteorShowerRoutes from "./routes/v0.1.0-beta.1/meteor_shower.js";
+import galaxyRoutes from "./routes/v0.1.0-beta.1/galaxy.js";
+import userRoutes from "./routes/v0.1.0-beta.1/user.js";
+import authRoutes from "./routes/v0.1.0-beta.1/auth.js";
+import uploadRoutes from "./routes/v0.1.0-beta.1/upload.js"
 
 // Import middleware
 import auth from "./middleware/auth.js";
@@ -39,7 +39,7 @@ const PORT = process.env.PORT || 3000;
 // The base URL for the REST API
 const API_BASE_URL = process.env.API_BASE_URL || "http://localhost";
 // The base route for the REST API
-const API_BASE_ROUTE = "/api/v1.0.0";
+const API_BASE_ROUTE = "/api/v0.1.0-beta.1";
 
 // Trust the hosting provider's proxy so rate limiting sees the client IP
 if (process.env.APP_ENV === "production") {
@@ -66,14 +66,14 @@ const swaggerOptions = {
     openapi: "3.0.0",
     info: {
       title: "Odyssey API",
-      version: "1.0.0",
+      version: "0.1.0-beta.1",
       description: "A high performance platform for exploring the universe.",
       contact: {
         name: "Samuel Batchelor",
       },
     },
   },
-  apis: ["./routes/v1.0.0/*.js", "./swagger/*.js"]
+  apis: ["./routes/v0.1.0-beta.1/*.js", "./swagger/*.js"]
 };
 
 const swaggerDocs = swaggerJSDoc(swaggerOptions);
