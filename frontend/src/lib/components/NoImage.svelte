@@ -2,48 +2,48 @@
 </script>
 
 <section id="no-image">
-    <p>ERROR: NO IMAGE FOUND</p>
+    <span class="icon">{"\u{F0B4E}"}</span>
+    <p>No image yet</p>
 </section>
 
 <style>
     #no-image {
-        /* Layout */
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
-        height: 500px;
+        gap: 0.8em;
+        min-height: 16em;
         width: 100%;
-        
-        /* Error Aesthetics */
-        background-color: rgba(255, 20, 20, 0.05);
-        border: 0.15em dashed #ff4444;
-        border-radius: 0.5em;
-        
-        /* Glow effect */
-        box-shadow: inset 0 0 2em rgba(255, 0, 0, 0.2), 
-                    0 0 1.5em rgba(255, 68, 68, 0.15);
-        
-        /* Optional: simple pulsing error animation */
-        animation: pulse-bg 2s infinite ease-in-out;
+        background:
+            radial-gradient(circle at 50% 40%, rgba(217, 189, 115, 0.07), transparent 65%),
+            var(--cloth-deep, #17181f);
+        border: 1px dashed #3a3c48;
+    }
+
+    .icon {
+        font-size: 3em;
+        color: var(--gold, #d9bd73);
+        opacity: 0.6;
+        animation: glow 3s ease-in-out infinite;
     }
 
     #no-image p {
-        font-size: 1.5rem;
-        font-weight: 1000;
+        margin: 0;
+        font-size: 0.8em;
+        letter-spacing: 0.3em;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-
-        /* Red Gradient Text */
-        background: linear-gradient(180deg, #ff8888 0%, #ff0000 50%, #880000 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        
-        /* Drop shadow to make text pop against the dashed border */
-        filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+        color: var(--text-dim, #8d8b96);
     }
 
-    @keyframes pulse-bg {
-        0%, 100% { background-color: rgba(255, 20, 20, 0.05); }
-        50% { background-color: rgba(255, 20, 20, 0.12); }
+    @keyframes glow {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 0.8; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .icon {
+            animation: none;
+        }
     }
 </style>

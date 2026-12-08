@@ -1,21 +1,40 @@
 <script>
   import Header from "$lib/components/Header.svelte";
 
-  let { series = "", title = "", foil = "gold", image = "", alt = "" } = $props();
+  let {
+    series = "",
+    title = "",
+    subtitle = "",
+    foil = "gold",
+    image = "",
+    alt = "",
+    icon = "\u{F0B4E}",
+    next = "#intro",
+    compact = false,
+  } = $props();
 </script>
 
-<section class="cover">
+<section class="cover" class:compact>
   <div class="breadcrumbs"><Header /></div>
 
   <div class="cover-content">
     <p class="voyage-series">{series}</p>
     <figure class="voyage-plate plate">
-      <img src={image} {alt} />
+      {#if image}
+        <img src={image} {alt} />
+      {:else}
+        <div class="placeholder" aria-hidden="true">
+          <span>{icon}</span>
+        </div>
+      {/if}
     </figure>
     <h1 class="voyage-foil {foil}">{title}</h1>
+    {#if subtitle}
+      <p class="subtitle">{subtitle}</p>
+    {/if}
   </div>
 
-  <a href="#intro" class="scroll-cue {foil}" aria-label="Scroll to content">{"\u{F0140}"}</a>
+  <a href={next} class="scroll-cue {foil}" aria-label="Scroll to content">{"\u{F0140}"}</a>
 </section>
 
 <style>
@@ -28,6 +47,10 @@
     align-items: center;
     text-align: center;
     padding: 4.5em 1.5em 5em;
+  }
+
+  .cover.compact {
+    min-height: 65vh;
   }
 
   .breadcrumbs {
@@ -56,10 +79,42 @@
     animation: float 8s ease-in-out infinite;
   }
 
+  .compact .plate {
+    width: min(70vw, 20em);
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(217, 189, 115, 0.08), transparent 60%),
+      var(--cloth-deep);
+    border: 1px solid var(--cloth-raised);
+    box-shadow: 0 0.6em 2em rgba(0, 0, 0, 0.55);
+  }
+
+  .placeholder span {
+    font-size: 4em;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
   h1 {
     font-size: clamp(2em, 7vw, 4em);
     font-weight: 400;
     margin: 0;
+  }
+
+  .compact h1 {
+    font-size: clamp(1.8em, 6vw, 3.2em);
+  }
+
+  .subtitle {
+    margin: -1em 0 0;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
   }
 
   .scroll-cue {

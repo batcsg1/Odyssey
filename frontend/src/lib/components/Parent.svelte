@@ -77,7 +77,8 @@
 
 <style>
   label {
-    font-weight: bolder;
+    display: block;
+    margin-bottom: 0.4em;
   }
   .autocomplete {
     position: relative;
@@ -86,32 +87,34 @@
   input {
     width: 100%;
     box-sizing: border-box;
-    padding: 0.75rem;
-    font-size: 1rem;
-    border-radius: 5px;
-    border: 1px solid #ccc;
   }
 
   .suggestions {
     position: absolute;
     z-index: 10;
-    background: white;
     width: 100%;
-    border: 1px solid #ccc;
-    border-top: none;
     max-height: 200px;
     overflow-y: auto;
     list-style: none;
-    padding: 0;
+    padding: 0.3em;
     margin: 0;
+    color: var(--text, #c9c7cf);
+    background: var(--cloth-deep, #17181f);
+    border: 1px solid var(--cloth-raised, #2b2c37);
+    border-top: 1px solid var(--gold, #d9bd73);
+    box-shadow: 0 1em 2em rgba(0, 0, 0, 0.45);
   }
 
   .suggestions li {
-    padding: 0.75rem;
+    padding: 0.6em 0.8em;
     cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
   }
 
   .suggestions li:hover {
-    background-color: #f0f0f0;
+    color: var(--gold, #d9bd73);
+    background-color: rgba(217, 189, 115, 0.06);
+    border-left-color: var(--gold, #d9bd73);
   }
 </style>
