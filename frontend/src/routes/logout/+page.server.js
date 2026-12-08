@@ -1,6 +1,6 @@
 import { env } from "$env/dynamic/private";
 import { redirect } from "@sveltejs/kit";
-const url = env.API_BASE_URL || "http://localhost:3000";
+const url = env.API_BASE_URL || "http://localhost:3000/api/v1.0.0";
 
 export const actions = {
   default: async ({ cookies }) => {

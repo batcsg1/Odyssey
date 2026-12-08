@@ -1,6 +1,6 @@
 import { env } from "$env/dynamic/private";
 import { error } from "@sveltejs/kit";
-const url = env.API_BASE_URL || "http://localhost:3000";
+const url = env.API_BASE_URL || "http://localhost:3000/api/v1.0.0";
 
 export const load = async ({ cookies, fetch }) => {
     const token = cookies.get("token");

@@ -1,7 +1,7 @@
 import { env } from "$env/dynamic/private";
 import { error } from "@sveltejs/kit";
 import { json } from "@sveltejs/kit";
-const API_BASE = env.API_BASE_URL || "http://localhost:3000";
+const API_BASE = env.API_BASE_URL || "http://localhost:3000/api/v1.0.0";
 
 export const GET = async ({ params, url, fetch }) => {
   const { location } = params;
