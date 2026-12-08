@@ -1,5 +1,6 @@
 import { env } from "$env/dynamic/private";
 import { error } from "@sveltejs/kit";
+import { fetchWithRetry } from "$lib/server/api.js";
 const url = env.API_BASE_URL || "http://localhost:3000";
 
 export const load = async ({ cookies, fetch }) => {
@@ -11,8 +12,8 @@ export const load = async ({ cookies, fetch }) => {
 
   try {
     const [galaxiesRes, constellationsRes] = await Promise.all([
-      fetch(`${url}/galaxies`, { headers }),
-      fetch(`${url}/constellations`, { headers })
+      fetchWithRetry(fetch, `${url}/galaxies`, { headers }),
+      fetchWithRetry(fetch, `${url}/constellations`, { headers })
     ]);
 
     // A sleeping or restarting backend can answer with an HTML error page instead of JSON
