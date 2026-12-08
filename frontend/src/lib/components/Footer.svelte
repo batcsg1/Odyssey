@@ -1,5 +1,5 @@
 <script>
-  import logo from "$lib/Images/logo-dark-nobg.png";
+  import logo from "$lib/Images/logo-gold-dark.png";
 
   function toRoman(num) {
     const romanValues = [
@@ -33,7 +33,7 @@
 </script>
 
 <footer>
-  <h1><a href="/"><img src={logo} alt="odyssey" height="60" /></a></h1>
+  <h1><a href="/"><img src={logo} alt="odyssey" height="52" /></a></h1>
 
   <section id="footer-bar">
     Terms | Privacy | <a href="/login">Login</a>

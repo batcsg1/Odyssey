@@ -46,13 +46,13 @@
     { name: "THE INTERSTELLAR", href: "/interstellar" },
   ]);
 
-  import logo from "$lib/Images/logo-dark-nobg.png";
+  import logo from "$lib/Images/logo-gold-dark.png";
 </script>
 
 <svelte:window bind:scrollY={y} />
 
 <header class:transparent={isTransparent}>
-  <h1><a href="/"><img src={logo} alt="odyssey" height=50></a></h1>
+  <h1><a href="/"><img src={logo} alt="odyssey" height=44></a></h1>
   <nav id="hamburger-parent">
     {#if !open}
       <button class:transparent={isTransparent} onclick={openMenu}>☰</button>

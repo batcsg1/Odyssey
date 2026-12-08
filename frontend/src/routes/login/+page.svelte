@@ -2,12 +2,12 @@
   let { form } = $props();
   const { error } = form ?? {};
   import bgImage from "$lib/Images/login-background.jpg";
-  import logo from "$lib/Images/logo-light.png";
+  import logo from "$lib/Images/logo-gold-light.png";
 </script>
 
 <main style="--bg-url: url({bgImage})">
   <form method="POST" action="?/login">
-    <a href="/"><img src={logo} alt="odyssey" height="80" /></a>
+    <a href="/"><img src={logo} alt="odyssey" height="56" /></a>
     <h2>Login</h2>
     <label for="email">Email</label>
     <input
