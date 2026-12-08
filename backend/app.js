@@ -39,7 +39,7 @@ const PORT = process.env.PORT || 3000;
 // The base URL for the REST API
 const API_BASE_URL = process.env.API_BASE_URL || "http://localhost";
 // The base route for the REST API
-const API_BASE_ROUTE = "/api/v0.1.0-beta.1";
+const API_BASE_ROUTE = "/api/v0";
 
 // Trust the hosting provider's proxy so rate limiting sees the client IP
 if (process.env.APP_ENV === "production") {
@@ -66,7 +66,7 @@ const swaggerOptions = {
     openapi: "3.0.0",
     info: {
       title: "Odyssey API",
-      version: "0.1.0-beta.1",
+      version: "0.1.0-beta.2",
       description: "A high performance platform for exploring the universe.",
       contact: {
         name: "Samuel Batchelor",

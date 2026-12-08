@@ -10,7 +10,7 @@ services:
     region: singapore
     buildCommand: npm ci && npx prisma migrate deploy
     startCommand: node app.js
-    healthCheckPath: /api/v0.1.0-beta.1
+    healthCheckPath: /api/v0
     envVars:
       - key: NODE_VERSION
         value: "22"

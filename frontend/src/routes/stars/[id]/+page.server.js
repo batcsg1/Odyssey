@@ -2,7 +2,7 @@ import { form } from "$app/server";
 import { env } from "$env/dynamic/private";
 import { error } from "@sveltejs/kit";
 import { parse } from "svelte/compiler";
-const url = env.API_BASE_URL || "http://localhost:3000/api/v0.1.0-beta.1";
+const url = env.API_BASE_URL || "http://localhost:3000/api/v0";
 
 export const load = async ({ params, cookies, fetch }) => {
   const { id } = params;
