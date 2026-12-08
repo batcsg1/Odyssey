@@ -10,5 +10,8 @@
 	},
 	"vars": {
 		"API_BASE_URL": "https://odyssey-api.batchelornz.com/api/v1.0.0"
+	},
+	"observability": {
+		"enabled": true
 	}
 }
