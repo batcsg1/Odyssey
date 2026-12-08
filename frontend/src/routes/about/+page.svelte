@@ -2,12 +2,13 @@
   let { data } = $props();
   const { mission, history } = data;
 
+  import "$lib/styles/voyage.css";
+  import { reveal } from "$lib/actions/reveal.js";
   import Header from "$lib/components/Header.svelte";
   import horizon from "$lib/Images/earth_horizon.jpg";
 
   // Nerd Font glyphs
   const icons = {
-    telescope: "\u{F0B4E}",
     rocket: "\u{F0463}",
     history: "\u{F02DA}",
     chevron: "\u{F0140}",
@@ -34,34 +35,17 @@
   // Seeded so the server and browser render the same starfield
   let seed = 7;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const stars = Array.from({ length: 70 }, () => ({
+  const stars = Array.from({ length: 50 }, () => ({
     x: random() * 100,
     y: random() * 100,
-    size: 1 + random() * 2,
+    size: 1 + random() * 1.5,
     delay: random() * 4,
     duration: 2 + random() * 3,
   }));
-
-  // Fade elements in as they scroll into view
-  function reveal(node) {
-    node.classList.add("reveal");
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          node.classList.add("visible");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(node);
-    return { destroy: () => observer.disconnect() };
-  }
 </script>
 
-<main>
+<main class="voyage">
   <section id="hero">
-    <div class="backdrop" style="background-image: url({horizon})"></div>
     <div class="starfield" aria-hidden="true">
       {#each stars as star}
         <span
@@ -73,9 +57,11 @@
     <div class="breadcrumbs"><Header /></div>
 
     <div class="hero-content">
-      <p class="prompt"><span class="icon">{icons.telescope}</span> ~/about<span class="cursor">_</span></p>
-      <h1>About Odyssey</h1>
-      <p class="tagline">To infinity and beyond!</p>
+      <p class="voyage-series">Odyssey &middot; The story so far</p>
+      <figure class="voyage-plate hero-plate">
+        <img src={horizon} alt="Earth's horizon with the Moon rising" />
+      </figure>
+      <h1 class="voyage-foil teal">About Odyssey</h1>
     </div>
 
     <a href="#story" class="scroll-cue" aria-label="Scroll to content">{icons.chevron}</a>
@@ -83,16 +69,17 @@
 
   <section id="story">
     {#each story as { header, text, icon }, i}
-      <article class="card" use:reveal style="--i: {i}">
+      <article class="story-card" use:reveal style="--i: {i}">
         <span class="card-icon">{icon}</span>
-        <h2>{header}</h2>
+        <h2 class="voyage-foil">{header}</h2>
         <p>{text}</p>
       </article>
     {/each}
   </section>
 
   <section id="explore">
-    <h2 use:reveal>What you can explore</h2>
+    <p class="voyage-series" use:reveal>Volumes</p>
+    <h2 class="voyage-foil copper" use:reveal>What you can explore</h2>
     <div class="grid">
       {#each bodies as body, i}
         <a href={body.href} class="tile" use:reveal style="--i: {i}">
@@ -106,53 +93,29 @@
 </main>
 
 <style>
-  main {
-    --accent: rgb(2, 227, 2);
-    --accent-glow: rgba(2, 227, 2, 0.35);
-    --border: #222;
-    background-color: black;
-    color: white;
-  }
-
   /* Hero */
   #hero {
     position: relative;
-    height: 75vh;
-    min-height: 26em;
+    min-height: 88vh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-  }
-
-  .backdrop {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    animation: drift 30s ease-in-out infinite alternate;
-  }
-
-  #hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.35) 45%, #000 100%);
+    padding: 4em 1.5em 5em;
   }
 
   .starfield {
     position: absolute;
     inset: 0;
-    z-index: 1;
   }
 
   .starfield span {
     position: absolute;
     border-radius: 50%;
     background: white;
-    opacity: 0.2;
+    opacity: 0.15;
     animation: twinkle ease-in-out infinite alternate;
   }
 
@@ -171,52 +134,38 @@
 
   .hero-content {
     position: relative;
-    z-index: 2;
-    padding: 0 1em;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2em;
     animation: rise 1s ease-out both;
   }
 
-  .prompt {
-    color: var(--accent);
-    font-weight: 300;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.5em;
-  }
-
-  .cursor {
-    animation: blink 1s steps(1) infinite;
+  .hero-plate {
+    width: min(80vw, 30em);
+    aspect-ratio: 16 / 9;
+    animation: float 8s ease-in-out infinite;
   }
 
   h1 {
-    font-size: clamp(2.5em, 8vw, 5em);
-    font-weight: 900;
+    font-size: clamp(1.8em, 6vw, 3.6em);
+    font-weight: 400;
     margin: 0;
-    background: linear-gradient(#ffffff, #8f8b8b);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .tagline {
-    margin-top: 0.75em;
-    font-weight: 200;
-    font-size: 1.2em;
-    color: #ccc;
   }
 
   .scroll-cue {
     position: absolute;
     bottom: 1.5em;
-    z-index: 2;
+    z-index: 1;
     font-size: 2em;
-    color: white;
+    color: var(--teal);
     opacity: 0.7;
     animation: bob 2s ease-in-out infinite;
   }
 
   .scroll-cue:hover {
     opacity: 1;
-    color: var(--accent);
   }
 
   /* Mission & history */
@@ -230,19 +179,23 @@
     padding: 3em 1.5em;
   }
 
-  .card {
-    position: relative;
+  .story-card {
     padding: 2em;
-    border: 1px solid var(--border);
-    border-radius: 1em;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    background: var(--cloth-raised);
+    border: 1px solid #34364330;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 0.8em 2em rgba(0, 0, 0, 0.35);
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
   }
 
-  .card:hover {
-    border-color: var(--accent);
-    box-shadow: 0 0 2em -0.5em var(--accent-glow);
+  .story-card:hover {
+    border-color: rgba(217, 189, 115, 0.5);
     transform: translateY(-0.25em);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 1em 2.5em rgba(0, 0, 0, 0.45),
+      0 0 1.5em -0.5em rgba(217, 189, 115, 0.4);
   }
 
   .card-icon {
@@ -251,24 +204,23 @@
     width: 2.4em;
     height: 2.4em;
     font-size: 1.4em;
+    border: 1px solid var(--gold);
     border-radius: 50%;
-    color: var(--accent);
-    background: rgba(2, 227, 2, 0.1);
-    margin-bottom: 0.75em;
+    color: var(--gold);
+    margin-bottom: 1em;
   }
 
-  .card h2 {
+  .story-card h2 {
     font-weight: 600;
-    font-size: 2em;
-    color: var(--accent);
-    border-bottom: 0.05em dashed #333;
-    padding-bottom: 0.3em;
+    font-size: 1.6em;
+    padding-bottom: 0.5em;
+    border-bottom: 1px solid var(--cloth-deep);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
-  .card p {
-    color: #ccc;
-    line-height: 1.7;
-    margin: 0;
+  .story-card p {
+    line-height: 1.8;
+    margin: 1em 0 0;
   }
 
   /* Explore grid */
@@ -276,13 +228,13 @@
     width: 100%;
     max-width: 70em;
     margin: 0 auto;
-    padding: 1em 1.5em 4em;
+    padding: 2em 1.5em 5em;
   }
 
   #explore h2 {
     font-weight: 600;
-    font-size: 2em;
-    margin-bottom: 1em;
+    font-size: clamp(1.4em, 4vw, 2em);
+    margin: 0.3em 0 1.2em;
   }
 
   .grid {
@@ -296,17 +248,16 @@
     align-items: center;
     gap: 0.8em;
     padding: 1.1em 1.2em;
-    border: 1px solid var(--border);
-    border-radius: 0.75em;
-    color: white;
-    font-weight: 400;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--cloth-deep);
+    border: 1px solid var(--cloth-raised);
+    color: var(--text);
+    letter-spacing: 0.05em;
     transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
   }
 
   .tile-icon {
     font-size: 1.5em;
-    color: var(--accent);
+    color: var(--gold);
     transition: transform 0.3s ease;
   }
 
@@ -318,12 +269,12 @@
     opacity: 0;
     transform: translateX(-0.5em);
     transition: opacity 0.3s ease, transform 0.3s ease;
-    color: var(--accent);
+    color: var(--gold);
   }
 
   .tile:hover {
-    border-color: var(--accent);
-    background: rgba(2, 227, 2, 0.06);
+    border-color: var(--gold);
+    background: #1c1d25;
     transform: translateY(-0.2em);
   }
 
@@ -336,34 +287,19 @@
     transform: translateX(0);
   }
 
-  /* Scroll reveal: the class is only added once JS runs, so content stays visible without it */
-  main :global(.reveal) {
-    opacity: 0;
-  }
-
-  main :global(.reveal.visible) {
-    opacity: 1;
-    animation: rise 0.7s ease backwards;
-    animation-delay: calc(var(--i, 0) * 70ms);
-  }
-
-  @keyframes drift {
-    from { transform: scale(1); }
-    to { transform: scale(1.12) translateY(-2%); }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.5em); }
   }
 
   @keyframes twinkle {
-    from { opacity: 0.15; }
-    to { opacity: 0.9; }
+    from { opacity: 0.1; }
+    to { opacity: 0.8; }
   }
 
   @keyframes rise {
-    from { opacity: 0; transform: translateY(1.5em); }
+    from { opacity: 0; transform: translateY(1em); }
     to { opacity: 1; transform: none; }
-  }
-
-  @keyframes blink {
-    50% { opacity: 0; }
   }
 
   @keyframes bob {
@@ -372,16 +308,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .backdrop,
+    .hero-plate,
     .starfield span,
     .hero-content,
-    .cursor,
     .scroll-cue {
-      animation: none;
-    }
-
-    main :global(.reveal) {
-      opacity: 1;
       animation: none;
     }
   }
