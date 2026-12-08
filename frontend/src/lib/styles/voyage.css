@@ -108,6 +108,41 @@
     box-shadow: 0 0 1.5em -0.3em rgba(217, 189, 115, 0.6);
 }
 
+/* Chapter-style introduction with a foil drop cap */
+.voyage .voyage-intro {
+    width: 100%;
+    max-width: 52em;
+    margin: 0 auto;
+    padding: 3em 1.5em 2em;
+}
+
+.voyage .voyage-intro h2 {
+    margin: 0.4em 0 1em;
+    font-size: clamp(1.3em, 3.5vw, 1.8em);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+.voyage .voyage-intro p:not(.voyage-series) {
+    line-height: 1.9;
+    color: var(--text);
+}
+
+.voyage .voyage-intro p:not(.voyage-series)::first-letter {
+    float: left;
+    font-size: 3.6em;
+    line-height: 0.85;
+    font-weight: 600;
+    margin: 0.06em 0.12em 0 0;
+    color: var(--gold);
+}
+
+.voyage .voyage-intro.teal p:not(.voyage-series)::first-letter {
+    color: var(--teal);
+}
+
 /* Scroll reveal (see $lib/actions/reveal.js) */
 .voyage .reveal {
     opacity: 0;

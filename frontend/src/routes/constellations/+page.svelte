@@ -1,22 +1,25 @@
 <script>
-  import Header from "$lib/components/Header.svelte";
-  import ConstellationTable from "$lib/components/tables/ConstellationTable.svelte";
-  import IntroSection from "$lib/components/IntroSection.svelte";
-  import Content from "$lib/components/Content.svelte";
+  import "$lib/styles/voyage.css";
+  import { reveal } from "$lib/actions/reveal.js";
+  import VolumeCover from "$lib/components/voyage/VolumeCover.svelte";
+  import Catalogue from "$lib/components/voyage/Catalogue.svelte";
+  import cover from "$lib/Images/constellation.webp";
+
   let { data } = $props();
   const { constellations, error } = data;
-  import Orion from "$lib/Images/orion.jpg"
 </script>
 
-<main>
-  <Header/>
+<main class="voyage">
+  <VolumeCover
+    series="Odyssey · Volume I"
+    title="Constellations"
+    image={cover}
+    alt="A constellation traced across the Milky Way"
+  />
 
-  <Content bgUrl={Orion}>
-    <header>
-      <h1>Constellations</h1>
-    </header>
-    <main>
-    <h2>What are Constellations?</h2>
+  <section id="intro" class="voyage-intro" use:reveal>
+    <p class="voyage-series">Introduction</p>
+    <h2>What are constellations?</h2>
     <p>
       Constellations are patterns of stars that have been identified and named
       by various cultures throughout history. They often represent mythological
@@ -25,10 +28,20 @@
       officially recognized constellations, each with its own unique set of
       stars and stories.
     </p>
-    </main>
-  </Content>
-  <ConstellationTable {constellations} {error}/>
-</main>
+  </section>
 
-<style>
-</style>
+  <Catalogue
+    location="constellations"
+    noun="constellations"
+    icon={"\u{E370}"}
+    items={constellations?.data}
+    {error}
+    subtitle={(c) => c.shape}
+    badge={(c) => c.abbreviation}
+    fields={[
+      { key: "area", label: "Area", format: (v) => (v == null ? null : `${v.toLocaleString()} sq°`) },
+      { key: "abbreviation", label: "Abbreviation" },
+    ]}
+    sortOptions={[{ key: "area", label: "Area" }]}
+  />
+</main>
