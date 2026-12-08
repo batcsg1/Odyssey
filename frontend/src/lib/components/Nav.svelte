@@ -1,6 +1,7 @@
 <script>
   import { goto } from "$app/navigation";
   import { page } from "$app/stores";
+  import { fly } from "svelte/transition";
 
   let user = $state($page.data.user);
 
@@ -16,6 +17,7 @@
   let open = $state(false);
 
   let openMenu = () => (open = !open);
+  let closeMenu = () => (open = false);
 
   let y = $state(0);
 
@@ -35,7 +37,10 @@
   //   }
   // })
 
-  const login = () => goto("/login");
+  const login = () => {
+    closeMenu();
+    goto("/login");
+  };
 
   let isTransparent = $derived(y > 30);
 
@@ -52,193 +57,214 @@
 <svelte:window bind:scrollY={y} />
 
 <header class:transparent={isTransparent}>
-  <h1><a href="/"><img src={logo} alt="odyssey" height=44></a></h1>
+  <h1><a href="/" onclick={closeMenu}><img src={logo} alt="odyssey" height="30" /></a></h1>
   <nav id="hamburger-parent">
-    {#if !open}
-      <button class:transparent={isTransparent} onclick={openMenu}>☰</button>
-    {:else}
-      <button class:transparent={isTransparent} onclick={openMenu}>✖</button>
-    {/if}
-  </nav>
-  {#if open}
-    <nav id="hamburger">
-      <ul>
-        {#if user}
-          <li id="username">{userName}</li>
-          <li id="email">{email}</li>
-        {/if}
+    <button
+      class="menu-toggle"
+      class:active={open}
+      onclick={openMenu}
+      aria-label={open ? "Close menu" : "Open menu"}
+      aria-expanded={open}
+    >
+      {open ? "\u{F0156}" : "\u{F035C}"}
+    </button>
 
-        {#each menu as { name, href }, i}
-          <li>
-            <a class:currentPath={href === currentPath} {href}>{name}</a>
-          </li>
-        {/each}
+    {#if open}
+      <nav id="hamburger" transition:fly={{ y: -8, duration: 200 }}>
+        <ul>
+          {#if user}
+            <li id="user">
+              <span class="icon">{"\u{F0004}"}</span>
+              <span>
+                <span id="username">{userName}</span>
+                <span id="email">{email}</span>
+              </span>
+            </li>
+          {/if}
+
+          {#each menu as { name, href }}
+            <li>
+              <a class:currentPath={href === currentPath} {href} onclick={closeMenu}>{name}</a>
+            </li>
+          {/each}
+        </ul>
+
         {#if isLoggedIn}
           <form method="POST" action="/logout">
-            <button id="auth" type="submit">LOGOUT</button>
+            <button id="auth" type="submit"><span>{"\u{F0343}"}</span> LOGOUT</button>
           </form>
         {:else}
-          <button id="auth" onclick={login}>LOGIN</button>
+          <button id="auth" onclick={login}><span>{"\u{F0342}"}</span> LOGIN</button>
         {/if}
-      </ul>
-    </nav>
-  {/if}
+      </nav>
+    {/if}
+  </nav>
 </header>
 
 <style>
-  #username {
-    font-weight: bold;
-    font-size: 1.1em;
-    color: #333; /* dark text for contrast against white background */
-    padding: 0.8em 1em 0.2em 1em; /* top, right, bottom, left */
-    border-bottom: 0.1em dashed #ccc;
-    margin-bottom: 0.3em;
-  }
-
-  #email {
-    font-size: 0.85em;
-    color: #666; /* lighter text for email */
-    padding: 0 1em 0.5em 1em;
-    margin-bottom: 0.5em;
-    border-bottom: 0.1em dashed #eee;
-  }
   header {
-    padding: 1em;
+    --cloth-deep: #17181f;
+    --cloth-raised: #2b2c37;
+    --text: #c9c7cf;
+    --text-dim: #8d8b96;
+    --gold: #d9bd73;
+
+    padding: 0.55em 1.5em;
     display: flex;
     justify-content: space-between;
     align-items: center;
     position: sticky;
     top: 0;
     z-index: 1000;
-    transition: 0.3s ease;
-    border-bottom: 0.2em solid white;
+    background-color: var(--cloth-deep);
+    border-bottom: 1px solid rgba(217, 189, 115, 0.35);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
   }
 
   header.transparent {
-    background: rgba(0, 0, 0, 0.3);
-    transition: 0.3s ease;
-    border: none;
-  }
-
-  header.transparent h1 {
-    font-size: x-large;
-    transition: font-size 0.3s ease;
+    background-color: rgba(23, 24, 31, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom-color: rgba(217, 189, 115, 0.15);
   }
 
   h1 {
-    color: white;
-    padding: 0.1em 1em 0.1em 1em;
-    font-size: xx-large;
-    font-weight: bolder;
+    margin: 0;
+    line-height: 0;
   }
+
   h1 a {
-    color: white;
-    font-weight: bolder;
-    transition: ease 0.3s;
     display: inline-block;
+    transition: opacity 0.3s ease;
   }
+
   h1 a:hover {
-    transition: ease 0.3s;
-    transform: scale(1.1);
+    opacity: 0.8;
   }
 
-  #auth {
-    background-color: #ff4d4d;
-    color: white;
-    border: none;
-    padding: 0.5em 1em 0.5em 1em;
-    border-radius: 0.3em;
-    font-weight: bolder;
-    box-shadow: 3px 3px 0px white;
-    transition: ease 0.5s;
-    margin-left: 1em;
-  }
-
-  #auth:hover {
-    background-color: white;
-    color: #ff4d4d;
-    transition: ease 0.5s;
-    transform: scale(1.1);
-    box-shadow: 5px 5px 0px #ff4d4d;
-  }
-
-  #hamburger-parent button {
-    color: white;
-    padding: 0.5em 0.8em 0.5em 0.8em;
-    background-color: #1d1c1cff;
-    border: none;
-    font-size: xx-large;
-    border-radius: 0.2em;
-    margin-right: 1em;
-    font-weight: bolder;
-    transition: ease 0.5s;
-    box-shadow: 3px 3px 0px white;
-  }
-  #hamburger-parent button:hover {
-    background-color: white;
-    color: #333;
-    transition: ease 0.5s;
-    transform: scale(1.1);
-    box-shadow: 5px 5px 0px #333;
-  }
-
-  #hamburger-parent button.transparent {
-    background-color: transparent;
-    box-shadow: none;
-  }
-
-  #hamburger-parent button.transparent:hover {
-    background-color: white;
-  }
-
-  /* Hamburger Menu Styles */
-
+  /* Menu toggle */
   #hamburger-parent {
     position: relative;
   }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    font-size: 1.25em;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--cloth-raised);
+    transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+
+  .menu-toggle:hover,
+  .menu-toggle.active {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .menu-toggle.active {
+    background-color: rgba(217, 189, 115, 0.08);
+  }
+
+  /* Dropdown */
   #hamburger {
     position: absolute;
-    right: 0%;
-    margin-right: 0.5em;
-    top: 100%;
-    background-color: white;
-    padding: 0.9em 4em 0.9em 1em;
-    box-shadow: 6px 6px 0px #66aaff;
+    right: 0;
+    top: calc(100% + 0.9em);
+    min-width: 16em;
+    padding: 0.6em;
+    background-color: var(--cloth-deep);
+    border: 1px solid var(--cloth-raised);
+    border-top: 1px solid var(--gold);
+    box-shadow: 0 1.2em 2.5em rgba(0, 0, 0, 0.5);
   }
+
   #hamburger ul {
     display: flex;
     flex-direction: column;
+    margin: 0;
     padding: 0;
-  }
-  #hamburger a {
-    color: #333;
-    display: block;
-    width: 100%;
-    padding: 0.5em 1em 0.5em 1em;
-  }
-
-  #hamburger a.currentPath {
-    font-weight: bolder;
-    color: #66aaff;
-    text-decoration: underline;
   }
 
   #hamburger li {
-    padding: 0.2em;
-    transition: ease 0.5s;
-    border-radius: 0.3em;
     list-style: none;
   }
-  #hamburger li:hover {
-    transition: ease 0.5s;
-    background-color: #66aaff;
-    cursor: pointer;
-    text-decoration: underline;
-    transform: scale(1.05);
+
+  #user {
+    display: flex;
+    gap: 0.8em;
+    align-items: center;
+    padding: 0.6em 0.8em 0.9em;
+    margin-bottom: 0.4em;
+    border-bottom: 1px solid var(--cloth-raised);
   }
-  #hamburger li:hover a {
-    transition: ease 0.5s;
-    color: white;
-    text-decoration: underline;
+
+  #user .icon {
+    font-size: 1.6em;
+    color: var(--gold);
+  }
+
+  #username {
+    display: block;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  #email {
+    display: block;
+    font-size: 0.8em;
+    color: var(--text-dim);
+  }
+
+  #hamburger a {
+    display: block;
+    padding: 0.65em 0.8em;
+    color: var(--text);
+    font-size: 0.9em;
+    letter-spacing: 0.2em;
+    border-left: 2px solid transparent;
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, padding-left 0.25s ease;
+  }
+
+  #hamburger a:hover {
+    color: var(--gold);
+    background-color: rgba(217, 189, 115, 0.06);
+    border-left-color: var(--gold);
+    padding-left: 1.1em;
+  }
+
+  #hamburger a.currentPath {
+    color: var(--gold);
+    border-left-color: var(--gold);
+  }
+
+  #auth {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5em;
+    width: 100%;
+    margin-top: 0.6em;
+    padding: 0.6em 1em;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    letter-spacing: 0.2em;
+    font-size: 0.85em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  #auth:hover {
+    background-color: var(--gold);
+    color: var(--cloth-deep);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hamburger a:hover {
+      padding-left: 0.8em;
+    }
   }
 </style>
